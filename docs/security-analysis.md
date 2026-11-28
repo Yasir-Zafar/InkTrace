@@ -57,7 +57,7 @@ The first experiment's expected success count is [approximately 5.42e-14](../eva
 
 The attack layer covers stripping, NFC/NFKC normalization, whitespace collapse, partial copying, random deletion, retyping, paragraph shuffling, HTML text extraction, bit flips, identifier rewriting, random frames, frame transplanting, and merged copies. The deterministic transformations live in eval/attacks.py.
 
-The CSV runner and its generated eval/results/attacks.csv are pending the production embedder and demo corpus so that results reflect real placement and repeat behavior. Expected qualitative outcomes guide the test: stripping and retyping should remove the mark; normalization or HTML handling may preserve it; an edited tag must never accuse someone; and a merge of two valid copies should report COLLUSION.
+The reproducible [runner](../eval/run_attacks.py) generates the measured [attack matrix](../eval/results/attacks.csv) from the 501-word demo memo. Stripping and retyping returned `NOT_FOUND`; NFC, NFKC, whitespace collapse, paragraph shuffling, and the HTML text round trip retained valid frames. Random deletion returned `TAMPERED`. Bit flips and recipient-ID rewrites left other intact repeated frames traceable while each edited frame was counted invalid, so no altered frame named a different recipient.
 
 ### Platform tests
 
@@ -65,7 +65,7 @@ The manual matrix and evidence for WhatsApp, Gmail, Google Docs, and Microsoft W
 
 ### Performance and partial leaks
 
-Benchmarking and partial-leak survival experiments are pending their reproducible scripts. The partial-leak curve will measure trace success against snippet length for each repeat interval, then justify the default interval from observed reliability rather than intuition. Performance results will separately report embedding/tracing time and added-character overhead.
+The reproducible [partial-leak experiment](../eval/partial_leak.py) takes 200 random snippets per configuration and writes a [CSV](../eval/results/partial_leak.csv), [SVG plot](../eval/results/partial_leak.svg), and [summary](../eval/results/partial_leak.md). In this memo, 95% survival was reached at 10, 20, 40, and 80 words respectively for repeat intervals 10, 20, 40, and 80. This supports the default of 40 as a compromise: a complete frame is usually available in a 40-word snippet without the much larger overhead of interval 10. Performance benchmarking remains pending.
 
 ## Discussion
 
