@@ -1,0 +1,14 @@
+attack,outcome,valid,invalid,broken
+strip_all_zw,not_found,0,0,0
+nfc,traced,13,0,0
+nfkc,traced,13,0,0
+collapse_whitespace,traced,13,0,0
+partial_copy_start_half,traced,6,0,0
+partial_copy_end_half,traced,7,0,0
+random_delete_10pct,tampered,0,0,13
+retype,not_found,0,0,0
+shuffle_paragraphs,traced,13,0,0
+html_roundtrip,traced,13,0,0
+flip_bits_in_frame,traced,12,1,0
+swap_recipient_id,traced,12,1,0
+random_frame,traced,13,0,1
