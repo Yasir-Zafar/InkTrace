@@ -17,6 +17,7 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
     id INTEGER PRIMARY KEY,
     title TEXT NOT NULL,
+    plain_text TEXT NOT NULL,
     sha256_of_plain TEXT NOT NULL,
     created_at TEXT NOT NULL
 );
@@ -65,8 +66,9 @@ class Store:
         digest = hashlib.sha256(plain_text.encode()).hexdigest()
         with self.connection:
             cursor = self.connection.execute(
-                "INSERT INTO documents(title, sha256_of_plain, created_at) VALUES (?, ?, ?)",
-                (title, digest, _now()),
+                "INSERT INTO documents(title, plain_text, sha256_of_plain, created_at) "
+                "VALUES (?, ?, ?, ?)",
+                (title, plain_text, digest, _now()),
             )
         return int(cursor.lastrowid)
 

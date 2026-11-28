@@ -10,6 +10,7 @@ from inktrace import crypto
 from inktrace.embed import embed
 from inktrace.store import Store
 from inktrace.trace import Outcome, explain, trace
+from inktrace.web import WebCopy, WebDocument, WebRecipient, create_app
 from inktrace.zw import reveal, strip_zero_width
 
 
@@ -95,6 +96,48 @@ def _cmd_strip(args: argparse.Namespace) -> int:
     return 0
 
 
+class _WebService:
+    def __init__(self, db: str, key: bytes) -> None:
+        self.store = Store(db)
+        self.key = key
+
+    def list_documents(self) -> list[WebDocument]:
+        return [WebDocument(identifier, title) for identifier, title in self.store.documents()]
+
+    def list_recipients(self, doc_id: int) -> list[WebRecipient]:
+        return [
+            WebRecipient(identifier, name) for identifier, name, _ in self.store.recipients(doc_id)
+        ]
+
+    def issue_copies(self, doc_id: int, recipient_ids: list[int]) -> list[WebCopy]:
+        row = self.store.connection.execute(
+            "SELECT plain_text FROM documents WHERE id = ?", (doc_id,)
+        ).fetchone()
+        if row is None:
+            raise ValueError("document not found")
+        recipients = {recipient.id: recipient for recipient in self.list_recipients(doc_id)}
+        copies = []
+        for recipient_id in recipient_ids:
+            recipient = recipients[recipient_id]
+            marked = embed(str(row[0]), doc_id, recipient_id, self.key)
+            self.store.record_issue(doc_id, recipient_id, marked)
+            copies.append(WebCopy(recipient, marked))
+        return copies
+
+    def trace(self, text: str):
+        result = trace(text, self.key, self.store.lookup_recipient)
+        self.store.log_trace(
+            result.outcome.value, {"valid": result.valid, "invalid": result.invalid}
+        )
+        return result
+
+
+def _cmd_web(args: argparse.Namespace) -> int:
+    service = _WebService(args.db, _key(args.key))
+    create_app(service).run(host="127.0.0.1", port=args.port)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="inktrace")
     parser.add_argument("--db", default="inktrace.db")
@@ -141,6 +184,11 @@ def build_parser() -> argparse.ArgumentParser:
     strip.add_argument("--file", required=True)
     strip.add_argument("--out", required=True)
     strip.set_defaults(handler=_cmd_strip)
+
+    web = sub.add_parser("web")
+    web.add_argument("--key", required=True)
+    web.add_argument("--port", type=int, default=5000)
+    web.set_defaults(handler=_cmd_web)
     return parser
 
 
