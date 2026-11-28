@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Embed - InkTrace{% endblock %}
+{% block content %}
+  <section class="page-intro">
+    <h1>Issue watermarked copies</h1>
+    <p>Select a document and its recipients. Each generated copy contains an invisible, signed code.</p>
+  </section>
+
+  {% if documents %}
+    <form class="panel picker" method="get" action="{{ url_for('embed') }}">
+      <label for="doc_id">Document</label>
+      <div class="inline-controls">
+        <select id="doc_id" name="doc_id">
+          {% for document in documents %}
+            <option value="{{ document.id }}" {% if document == selected_document %}selected{% endif %}>
+              {{ document.title }}
+            </option>
+          {% endfor %}
+        </select>
+        <button type="submit">Choose document</button>
+      </div>
+    </form>
+
+    {% if selected_document %}
+      <form class="panel" method="post" action="{{ url_for('embed') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="doc_id" value="{{ selected_document.id }}">
+        {% if show_revealed %}<input type="hidden" name="reveal" value="on">{% endif %}
+        <fieldset>
+          <legend>Recipients for {{ selected_document.title }}</legend>
+          {% for recipient in recipients %}
+            <label class="choice">
+              <input type="checkbox" name="recipient" value="{{ recipient.id }}">
+              {{ recipient.name }}
+            </label>
+          {% else %}
+            <p class="muted">This document does not have any recipients yet.</p>
+          {% endfor %}
+        </fieldset>
+        <button type="submit" {% if not recipients %}disabled{% endif %}>Generate selected copies</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <section class="panel empty-state">
+      <h2>No documents yet</h2>
+      <p>Add a document and recipients through the command line, then return here to issue copies.</p>
+    </section>
+  {% endif %}
+
+  {% if error %}
+    <p class="notice error" role="alert">{{ error }}</p>
+  {% endif %}
+
+  {% if copies %}
+    <section class="copies" aria-labelledby="issued-copies">
+      <div class="section-heading">
+        <h2 id="issued-copies">Generated copies</h2>
+        <label class="choice">
+          <input type="checkbox" data-reveal-toggle>
+          Reveal hidden characters
+        </label>
+      </div>
+      {% for copy in copies %}
+        <article class="panel copy-card">
+          <h3>{{ copy.recipient.name }}</h3>
+          <p class="muted">Copy and share this exact text. The invisible characters are preserved.</p>
+          <textarea id="copy-{{ loop.index }}" class="copy-text" readonly aria-label="Watermarked copy for {{ copy.recipient.name }}">{{ copy.text }}</textarea>
+          <button type="button" data-copy-target="copy-{{ loop.index }}">Copy watermarked text</button>
+          <span class="copy-status" aria-live="polite"></span>
+          <pre class="revealed-text" data-revealed-copy hidden>{{ reveal(copy.text) }}</pre>
+        </article>
+      {% endfor %}
+    </section>
+  {% endif %}
+{% endblock %}

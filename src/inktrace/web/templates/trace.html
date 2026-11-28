@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Trace - InkTrace{% endblock %}
+{% block content %}
+  <section class="page-intro">
+    <h1>Trace a leaked copy</h1>
+    <p>Paste text exactly as received. InkTrace verifies every hidden code before naming anyone.</p>
+  </section>
+
+  <form class="panel trace-form" method="post" action="{{ url_for('trace_view') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="text">Text to trace</label>
+    <textarea id="text" name="text" maxlength="{{ config.MAX_PASTE_CHARS }}" required>{{ text }}</textarea>
+    <label class="choice">
+      <input type="checkbox" name="reveal" {% if show_revealed %}checked{% endif %}>
+      Reveal hidden characters in the result
+    </label>
+    <button type="submit">Trace text</button>
+  </form>
+
+  {% if error %}
+    <p class="notice error" role="alert">{{ error }}</p>
+  {% endif %}
+
+  {% if result %}
+    <section class="result-card outcome-{{ result.outcome.value }}" aria-live="polite">
+      <p class="result-label">Trace result</p>
+      <h2>{{ result.outcome.value.replace('_', ' ').title() }}</h2>
+      <pre class="explanation">{{ explanation }}</pre>
+      {% if show_revealed %}
+        <h3>Hidden-character view</h3>
+        <pre class="revealed-text">{{ reveal(text) }}</pre>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endblock %}
