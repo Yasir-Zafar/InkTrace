@@ -78,6 +78,12 @@ class Store:
             for row in self.connection.execute("SELECT id, title FROM documents ORDER BY id")
         ]
 
+    def document_text(self, doc_id: int) -> str | None:
+        row = self.connection.execute(
+            "SELECT plain_text FROM documents WHERE id = ?", (doc_id,)
+        ).fetchone()
+        return str(row[0]) if row else None
+
     def add_recipient(self, doc_id: int, name: str, contact: str = "") -> int:
         row = self.connection.execute(
             "SELECT COALESCE(MAX(id), 0) + 1 FROM recipients WHERE doc_id = ?", (doc_id,)
