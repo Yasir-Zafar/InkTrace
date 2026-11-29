@@ -5,6 +5,9 @@
 # but never let any tool rewrite them.
 tests/fixtures/** text eol=lf -whitespace
 
+# Platform-test evidence is kept byte for byte (CRLF from the clipboard included).
+docs/results/evidence/** -text
+
 *.png binary
 *.jpg binary
 *.pdf binary

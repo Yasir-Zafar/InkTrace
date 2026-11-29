@@ -61,7 +61,16 @@ The reproducible [runner](../eval/run_attacks.py) generates the measured [attack
 
 ### Platform tests
 
-The manual matrix and evidence for WhatsApp, Gmail, Google Docs, and Microsoft Word belong in [results/platforms.md](results/platforms.md). These measurements are pending. Results must record the operating system, app/version, input and output path, whether a whole frame survived, and the trace outcome. A platform result is a property of that tested path, not a promise about every version or configuration of a product.
+The [platform matrix](results/platforms.md) was measured on Windows 10 with WhatsApp Web, Gmail and Google Docs in Edge 158, and with Word for Microsoft 365. Each channel used its own recipient's copy, sent both whole and as a single 77-word paragraph. Per-file counts are in [platforms.csv](../eval/results/platforms.csv), next to the [exact text sent and returned](results/evidence/2026-11-29/).
+
+| Channel | Full copy | Partial copy | Valid frames kept |
+|---|---|---|---:|
+| WhatsApp Web | [traced](../eval/results/platforms.csv) | [traced](../eval/results/platforms.csv) | 13/13, 2/2 |
+| Gmail web | [tampered](../eval/results/platforms.csv) | [tampered](../eval/results/platforms.csv) | 0/13, 0/2 |
+| Google Docs | [traced](../eval/results/platforms.csv) | [traced](../eval/results/platforms.csv) | 13/13, 2/2 |
+| Word (saved as .docx, reopened) | [tampered](../eval/results/platforms.csv) | [tampered](../eval/results/platforms.csv) | 0/13, 0/2 |
+
+Gmail and Word removed [every U+200B but kept every U+200C and U+2060](../eval/results/platforms.csv). U+200B encodes the 0-bits, so every frame lost its zeros and could not be parsed. No recipient was named, so the failure was safe, but the copy could no longer be traced. A platform result is a property of that tested path, not a promise about every version or configuration of a product.
 
 ### Performance and partial leaks
 
@@ -74,6 +83,8 @@ The reproducible [partial-leak experiment](../eval/partial_leak.py) takes 200 ra
 An informed attacker can remove the chosen zero-width characters with a small script; this is the clearest limitation of the design. The strip operation is useful both as an attacker model and as a user-visible demonstration that InkTrace is not DRM.
 
 Normalization is a separate risk. The [Unicode Bidirectional Algorithm](https://www.unicode.org/reports/tr9/) describes the treatment of invisible formatting characters and bidirectional text. The embedder therefore avoids risky placement near RTL text and emoji rather than assuming every Unicode path is equivalent.
+
+The platform tests showed a subtler failure: an application can remove one zero-width character and keep the others. Gmail and Word kept two thirds of the alphabet, yet the watermark was destroyed because every frame depends on all three symbols. Survival has to be measured per code point, and the alphabet chosen from the ones that survive. The same tests show that `TAMPERED` can come from harmless application damage as well as from an attacker. It should be read as "damaged or tampered" and never as evidence of intent.
 
 The watermark is visually unobtrusive but detectable. A recipient can reveal Unicode code points, compare two copies, or observe a changed character count. It should be described accurately as covert marking for traceability, not as undetectable steganography.
 
@@ -95,7 +106,7 @@ Recipient-specific marks can enable accountability, but they can also create a s
 
 ## Known limitations
 
-- Zero-width characters may be removed by editors, sanitizers, messaging platforms, retyping, or screenshots.
+- Zero-width characters may be removed by editors, sanitizers, messaging platforms, retyping, or screenshots. In our tests, Gmail and Word removed U+200B, which made every frame unreadable.
 - A person who can read a copy can always disclose its visible content by another channel.
 - The design detects mixed valid copies but does not identify a single colluder.
 - The database and key are single points of trust; a compromised sender machine invalidates the attribution guarantee.
@@ -103,6 +114,7 @@ Recipient-specific marks can enable accountability, but they can also create a s
 
 ## Possible improvements
 
+- Choose the alphabet from code points measured to survive the target channels. U+200C and U+2060 passed all four tested channels; U+200B failed two. Each frame already sits alone in its own word gap, so a version-2 format could write the bits with the two survivors and find frames by their fixed length instead of a delimiter. The payload's version field allows that migration. Other candidates, such as U+2061-U+2064, would need the same platform measurements first.
 - Combine the zero-width channel with a visibly harmless but semantically stable second channel, such as controlled whitespace or approved synonym choices, then measure the trade-offs.
 - Use error-correcting codes only after evaluating their extra size and the risk that repairing a damaged frame weakens the no-false-accusation rule.
 - Investigate collusion-resistant fingerprinting codes such as Boneh-Shaw and Tardos-style codes. [Tardos codes](https://doi.org/10.1145/1346330.1346335) are designed for fingerprinting documents against coalitions, unlike the simple per-copy identifier used here.
@@ -110,7 +122,7 @@ Recipient-specific marks can enable accountability, but they can also create a s
 
 ## Lessons learned
 
-The final team reflection will be added after the platform and usability tests. The implementation work so far reinforces two lessons: cryptographic authentication can make altered codes safe to reject, but it cannot make a watermark survive every copy path; and careful reporting of uncertainty is essential when a system could affect a person's reputation.
+The final team reflection will be added after the platform and usability tests. The implementation work so far reinforces two lessons: cryptographic authentication can make altered codes safe to reject, but it cannot make a watermark survive every copy path; and careful reporting of uncertainty is essential when a system could affect a person's reputation. The platform tests added a third: an app can keep most of a watermark's characters and still destroy it by removing one, so assumptions about "invisible Unicode" must be tested per character and per app.
 
 ## References
 
