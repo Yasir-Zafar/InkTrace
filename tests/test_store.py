@@ -10,6 +10,8 @@ def test_store_creates_and_looks_up_recipients() -> None:
         assert store.recipients(document_id) == [(recipient_id, "Amina", "amina@example.test")]
         assert store.lookup_recipient(document_id, recipient_id) == "Amina"
         assert store.lookup_recipient(document_id, 99) is None
+        assert store.document_text(document_id) == "plain text"
+        assert store.document_text(99) is None
 
 
 def test_store_records_issue_and_trace_log() -> None:

@@ -9,7 +9,7 @@ from pathlib import Path
 from inktrace import crypto
 from inktrace.embed import embed
 from inktrace.store import Store
-from inktrace.trace import Outcome, explain, trace
+from inktrace.trace import Outcome, TraceResult, explain, trace
 from inktrace.web import WebCopy, WebDocument, WebRecipient, create_app
 from inktrace.zw import reveal, strip_zero_width
 
@@ -97,38 +97,48 @@ def _cmd_strip(args: argparse.Namespace) -> int:
 
 
 class _WebService:
+    """Web adapter that opens a short-lived store for every call.
+
+    Flask serves each request on its own thread and a sqlite3 connection may
+    only be used on the thread that created it, so no connection is shared.
+    """
+
     def __init__(self, db: str, key: bytes) -> None:
-        self.store = Store(db)
+        self.db = db
         self.key = key
 
     def list_documents(self) -> list[WebDocument]:
-        return [WebDocument(identifier, title) for identifier, title in self.store.documents()]
+        with Store(self.db) as store:
+            return [WebDocument(identifier, title) for identifier, title in store.documents()]
 
     def list_recipients(self, doc_id: int) -> list[WebRecipient]:
-        return [
-            WebRecipient(identifier, name) for identifier, name, _ in self.store.recipients(doc_id)
-        ]
+        with Store(self.db) as store:
+            return [
+                WebRecipient(identifier, name) for identifier, name, _ in store.recipients(doc_id)
+            ]
 
     def issue_copies(self, doc_id: int, recipient_ids: list[int]) -> list[WebCopy]:
-        row = self.store.connection.execute(
-            "SELECT plain_text FROM documents WHERE id = ?", (doc_id,)
-        ).fetchone()
-        if row is None:
-            raise ValueError("document not found")
-        recipients = {recipient.id: recipient for recipient in self.list_recipients(doc_id)}
-        copies = []
-        for recipient_id in recipient_ids:
-            recipient = recipients[recipient_id]
-            marked = embed(str(row[0]), doc_id, recipient_id, self.key)
-            self.store.record_issue(doc_id, recipient_id, marked)
-            copies.append(WebCopy(recipient, marked))
-        return copies
+        with Store(self.db) as store:
+            text = store.document_text(doc_id)
+            if text is None:
+                raise ValueError("document not found")
+            recipients = {
+                identifier: WebRecipient(identifier, name)
+                for identifier, name, _ in store.recipients(doc_id)
+            }
+            copies = []
+            for recipient_id in recipient_ids:
+                marked = embed(text, doc_id, recipient_id, self.key)
+                store.record_issue(doc_id, recipient_id, marked)
+                copies.append(WebCopy(recipients[recipient_id], marked))
+            return copies
 
-    def trace(self, text: str):
-        result = trace(text, self.key, self.store.lookup_recipient)
-        self.store.log_trace(
-            result.outcome.value, {"valid": result.valid, "invalid": result.invalid}
-        )
+    def trace(self, text: str) -> TraceResult:
+        with Store(self.db) as store:
+            result = trace(text, self.key, store.lookup_recipient)
+            store.log_trace(
+                result.outcome.value, {"valid": result.valid, "invalid": result.invalid}
+            )
         return result
 
 
