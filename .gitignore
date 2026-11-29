@@ -42,3 +42,6 @@ copies/
 *~
 .DS_Store
 Thumbs.db
+
+# Manual platform-test kits (contain a key and database)
+.platform-test/
