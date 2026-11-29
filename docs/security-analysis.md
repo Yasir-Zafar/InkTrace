@@ -65,7 +65,9 @@ The manual matrix and evidence for WhatsApp, Gmail, Google Docs, and Microsoft W
 
 ### Performance and partial leaks
 
-The reproducible [partial-leak experiment](../eval/partial_leak.py) takes 200 random snippets per configuration and writes a [CSV](../eval/results/partial_leak.csv), [SVG plot](../eval/results/partial_leak.svg), and [summary](../eval/results/partial_leak.md). In this memo, 95% survival was reached at 10, 20, 40, and 80 words respectively for repeat intervals 10, 20, 40, and 80. This supports the default of 40 as a compromise: a complete frame is usually available in a 40-word snippet without the much larger overhead of interval 10. Performance benchmarking remains pending.
+The reproducible [partial-leak experiment](../eval/partial_leak.py) takes 200 random snippets per configuration and writes a [CSV](../eval/results/partial_leak.csv), [SVG plot](../eval/results/partial_leak.svg), and [summary](../eval/results/partial_leak.md). In this memo, 95% survival was reached at 10, 20, 40, and 80 words respectively for repeat intervals 10, 20, 40, and 80. This supports the default of 40 as a compromise: a complete frame is usually available in a 40-word snippet without the much larger overhead of interval 10.
+
+The [benchmark](../eval/bench.py) measures that overhead and the cost of embedding and tracing; its [summary](../eval/results/bench.md) records the machine used. Each frame is 118 invisible characters, or 354 bytes in UTF-8. On the 501-word memo, the default interval of 40 places 13 frames, adding [50% to the character count and 150% to the byte size](../eval/results/bench_overhead.csv); interval 10 adds 185% and 555%. The copy looks the same, but the extra length counts against message-size limits and can make a channel truncate or reject a copy. Speed is not a constraint: embedding and tracing grow linearly with text size, and a 1 MB text embedded in [489 ms and traced in 155 ms](../eval/results/bench.csv) (median of 20 runs, see the [plot](../eval/results/bench.svg)).
 
 ## Discussion
 
@@ -100,6 +102,7 @@ Recipient-specific marks can enable accountability, but they can also create a s
 - The design detects mixed valid copies but does not identify a single colluder.
 - The database and key are single points of trust; a compromised sender machine invalidates the attribution guarantee.
 - The frame is detectable to a user who inspects underlying text, and capacity falls as frames are repeated.
+- Frames are large relative to short texts: at the default interval the memo's UTF-8 size grows by about 150%, and a changed character or byte count is itself a sign that a copy is marked.
 
 ## Possible improvements
 
