@@ -138,6 +138,7 @@ Each experiment regenerates its own files in [eval/results/](eval/results/):
 | `python -m eval.run_attacks` | Stripping, Unicode normalization, partial copies, deletion, HTML round trip, forgeries | [attacks.csv](eval/results/attacks.csv) |
 | `python -m eval.partial_leak` | How often a random snippet still traces, for each repeat interval | [partial_leak.md](eval/results/partial_leak.md) |
 | `python -m eval.bench` | Embed/trace speed for 1 KB to 1 MB and the size overhead of frames | [bench.md](eval/results/bench.md) |
+| `python -m eval.platform_check` | Builds a kit for the manual app tests and traces what came back (see [platforms.md](docs/results/platforms.md)) | [platforms.csv](eval/results/platforms.csv) |
 
 ### Results so far
 
@@ -146,7 +147,7 @@ Each experiment regenerates its own files in [eval/results/](eval/results/):
 - **What doesn't.** Stripping the zero-width characters or retyping the text gives `not_found`. Randomly deleting 10% of characters breaks every frame and gives `tampered`, which names nobody. These are the known limits.
 - **Partial leaks.** At the default interval of 40, a random 40-word snippet traced at least 95% of the time.
 - **Cost.** A 1 MB text embeds in about 0.5 s and traces in about 0.15 s. Frames are large, though: on the 501-word memo they add 50% to the character count and 150% to the UTF-8 size.
-- **Real apps.** Manual tests in WhatsApp, Gmail, Google Docs and Word go in [docs/results/platforms.md](docs/results/platforms.md). Treat a channel with an empty row there as untested.
+- **Real apps.** Copies sent through WhatsApp Web and Google Docs still traced the right person, whole or as one paragraph. Gmail and Word removed every U+200B (our 0-bit) and kept the other two characters, so every frame broke. The result was `tampered`, which is safe because nobody is named but means no trace. Details are in [docs/results/platforms.md](docs/results/platforms.md).
 
 The [security analysis](docs/security-analysis.md) discusses these results, the threat model and the limitations.
 
