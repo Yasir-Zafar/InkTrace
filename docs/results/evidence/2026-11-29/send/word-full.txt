@@ -1,0 +1,42 @@
+PROJECT ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠LIGHTHOUSE - CONFIDENTIAL DEMO MEMO
+
+This fictional memo is a sample document for the InkTrace class demonstration. It describes a
+made-up planning exercise only. None of the names, figures, suppliers, or dates in this document
+refer to a real organisation or project.
+
+The ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠Project Lighthouse team has been asked to prepare a pilot service for university societies that
+want a simpler way to book shared event equipment. The pilot will begin with three equipment kits:
+a presentation kit, a recording kit, and a small outdoor ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠event kit. Each kit has a checklist, a
+condition report, and a named student coordinator. The purpose of the pilot is to learn whether a
+central booking process reduces last-minute requests and missing accessories.
+
+During the first four weeks, requests will be collected ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠through a short form. The coordinator on
+duty will check availability, confirm the pickup time, and record the kit condition before and
+after each event. Societies may reserve a kit for up to two days. Requests for a longer period need
+approval from ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠the project lead so that a single event cannot block other groups. The team should
+keep a copy of every confirmation message in the shared pilot folder.
+
+The draft budget is intentionally small. Existing equipment will be reused whenever possible, and
+the pilot ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠has a ceiling of 180,000 PKR for replacement cables, labels, protective cases, and a
+basic storage cabinet. Any proposed purchase above 15,000 PKR needs two quotations. The finance
+contact will prepare a one-page comparison before approval. No purchase order should be issued
+until ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠the project lead confirms that the item is needed for the pilot rather than a future expansion.
+
+There are three risks that need regular attention. First, equipment may be returned late before
+another society needs it. The booking calendar should therefore show ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠a buffer between reservations.
+Second, a kit may come back incomplete. The coordinator must compare the kit with the checklist at
+handover, not at the end of the week. Third, people may send screenshots of the schedule instead of
+using the latest version. ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠The team should publish one source of truth and add the update date near
+the top of each weekly schedule.
+
+Success will be measured using a few simple indicators: the number of completed bookings, the
+percentage of kits returned complete, the average time ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠taken to confirm a request, and feedback from
+the student coordinators. A short review will take place after the fourth week. If the pilot meets
+the target of twelve completed bookings with no unresolved loss, the team can prepare a proposal
+for a ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠larger service during the next term.
+
+Until then, please treat this memo as internal planning material. It is shared only so the assigned
+recipients can review the workflow and send corrections before the pilot starts. Do not forward the
+memo outside the demonstration ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠group. If a copy is found elsewhere, InkTrace should help the sender
+identify which issued copy was used, provided that the hidden watermark survives the way it ⁠​​​‌​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​‌​​​​​​​​​​​​​‌​​​​‌​‌​‌‌‌‌‌​‌​​‌‌​​‌​‌​​‌‌​‌​‌​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌‌‌‌​​‌‌​‌​​‌​‌⁠was
+copied.

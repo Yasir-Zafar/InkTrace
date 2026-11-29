@@ -1,0 +1,5 @@
+The ⁠‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌⁠Project Lighthouse team has been asked to prepare a pilot service for university societies that
+want a simpler way to book shared event equipment. The pilot will begin with three equipment kits:
+a presentation kit, a recording kit, and a small outdoor ⁠‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌⁠event kit. Each kit has a checklist, a
+condition report, and a named student coordinator. The purpose of the pilot is to learn whether a
+central booking process reduces last-minute requests and missing accessories.
