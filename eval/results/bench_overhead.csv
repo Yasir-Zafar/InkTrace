@@ -1,0 +1,5 @@
+repeat_every,plain_chars,frames,added_chars,added_bytes,char_overhead_pct,byte_overhead_pct
+10,3064,48,5664,16992,184.9,554.6
+20,3064,25,2950,8850,96.3,288.8
+40,3064,13,1534,4602,50.1,150.2
+80,3064,7,826,2478,27.0,80.9
