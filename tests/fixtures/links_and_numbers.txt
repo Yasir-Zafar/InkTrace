@@ -1,0 +1,9 @@
+Release checklist for version 2.4.1 (build 1187), due on 12/03/2026 at 17:30.
+
+1. Read the change log at https://example.test/releases/2.4.1?view=full before signing off.
+2. Confirm that the mirror at www.example.test/downloads serves the same SHA-256 hash.
+3. Email "release-team@example.test" with the final numbers: 98.6% pass rate, 3 known issues, 0 blockers.
+4. Update the status page (https://status.example.test) and the internal wiki.
+
+Costs so far: $4,250.00 for hosting, $1,100.50 for testing, and about 12.5 hours of on-call time.
+Questions? Ask in #release or call ext. 4417 between 9:00 and 18:00.

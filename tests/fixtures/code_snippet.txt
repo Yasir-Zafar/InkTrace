@@ -1,0 +1,13 @@
+Review notes for the payment retry helper. The code below is the version that was approved last week.
+
+def retry(operation, attempts=3, delay=0.5):
+    """Run operation until it succeeds or the attempts run out."""
+    for attempt in range(attempts):
+        try:
+            return operation()
+        except TimeoutError as error:
+	        last_error = error
+	        time.sleep(delay * (attempt + 1))
+    raise RuntimeError("operation failed after retries") from last_error
+
+The reviewer asked for two changes: log each failed attempt with its number, and make the delay grow exponentially instead of linearly. Both changes are small and should not affect the callers that already depend on the current signature.
