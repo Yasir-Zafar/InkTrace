@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# The Nix dev shell puts src/ on PYTHONPATH without installing the command.
+if ! command -v inktrace >/dev/null 2>&1; then
+  inktrace() { python -m inktrace "$@"; }
+fi
+
 root="$(cd "$(dirname "$0")/.." && pwd)"
 work="${root}/.demo"
 rm -rf "$work"
