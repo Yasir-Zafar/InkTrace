@@ -6,26 +6,15 @@
 
 ## What I worked on
 
-- **C21 - web demo foundation.** Built the Flask application factory, Embed and Trace pages, a
-  copy-to-clipboard flow that retains zero-width characters, a hidden-character view, size limits,
-  CSRF-protected POST forms, and a typed backend boundary for the pending store/embedder wiring.
-  Added Flask test-client coverage for the routes, CSRF, escaping, paste limits, and copying.
-- **C22 - demo data.** Added a 501-word fictional internal memo and five fake recipients using
-  reserved `.example.test` contact addresses. The executable demo script remains pending the CLI.
-- **C30 - attack harness foundation.** Added reproducible text transformations and frame-level
-  forgery attacks, with tests covering stripping, normalization, partial copying, HTML round trips,
-  bit edits, identifier changes, transplants, random frames, and collusion.
-- **C42 - security analysis.** Wrote the threat model, security goals, non-goals, evidence-linked
-  forgery discussion, limitations, ethics considerations, and improvement paths. I also added the
-  HMAC test-vector, Unicode, and fingerprint-code references.
-
-The remaining assigned work depends on the production embedder, SQLite store, and CLI. I will add
-the web-service adapter, attack CSV runner, manual platform evidence, partial-leak curve, and demo
-rehearsal material once those components are available.
+- **Embedding.** `embed.py` picks safe gaps in the text and puts whole frames in the first gap, the last gap and every 40th gap in between, so a partial copy still carries a frame.
+- **Storage.** `store.py` keeps documents, recipients, issued copies and a trace log in SQLite. The key is never stored.
+- **Command line tool.** `cli.py` has `keygen`, `doc add`, `recipients add`, `embed`, `trace`, `inspect`, `strip` and `web`, with exit codes for each trace outcome.
+- **Web demo.** A Flask app with Embed and Trace pages, a copy button that keeps the hidden characters, a hidden-character view, size limits and CSRF-protected forms. It only listens on localhost.
+- **Demo data.** A 501-word fictional memo and five fake recipients, plus `scripts/demo.sh`.
+- **Attack experiments.** Repeatable attacks on our own scheme: stripping, Unicode normalization, whitespace collapse, partial copies, random deletion, retyping, paragraph shuffling, HTML round trip, bit flips, recipient-ID swaps, random frames and merged copies. Results are in `eval/results/attacks.csv`.
+- **Partial-leak study.** Measured how often a random piece of the text still traces for each repeat interval. At the default interval, a 40-word piece traced at least 95% of the time.
+- **Security analysis.** Wrote the threat model, security goals, non-goals, forgery discussion, limitations, ethics and improvements.
 
 ## Pull requests
 
-- C21: `feat/web` - local commit `da5e9b9` (PR to be opened after store/embedder/CLI integration)
-- C22: `chore/demo-data` - local commit `a00d93e` (PR to be opened)
-- C30: `test/attack-harness` - local commit `e1bb423` (PR to be opened after the results runner)
-- C42: `docs/security-analysis` - local commit `c1d7210` (PR to be opened)
+- [#15](https://github.com/Yasir-Zafar/InkTrace/pull/15): embedding, SQLite store, CLI, web demo, demo data, attack experiments, partial-leak study and security analysis
