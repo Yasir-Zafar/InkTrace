@@ -1,0 +1,9 @@
+channel,copy,expected,outcome,named,frames_sent,valid_frames,invalid_frames,damaged_frames,zwsp_sent,zwsp_returned,zwnj_sent,zwnj_returned,wj_sent,wj_returned,visible_text_same
+gdocs,full,Chen Wei,traced,Chen Wei,13,13,0,0,1092,1092,416,416,26,26,True
+gdocs,partial,Chen Wei,traced,Chen Wei,2,2,0,0,168,168,64,64,4,4,True
+gmail,full,Bilal Khan,tampered,,13,0,0,13,1001,0,507,507,26,26,True
+gmail,partial,Bilal Khan,tampered,,2,0,0,2,154,0,78,78,4,4,True
+whatsapp,full,Amina Rahman,traced,Amina Rahman,13,13,0,0,1079,1079,429,429,26,26,True
+whatsapp,partial,Amina Rahman,traced,Amina Rahman,2,2,0,0,166,166,66,66,4,4,True
+word,full,Fatima Noor,tampered,,13,0,0,13,1027,0,481,481,26,26,True
+word,partial,Fatima Noor,tampered,,2,0,0,2,158,0,74,74,4,4,True
