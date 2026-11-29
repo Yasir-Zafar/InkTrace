@@ -57,7 +57,8 @@ def test_verify_ok():
 def test_save_and_load(tmp_path):
     path = tmp_path / "k.hex"
     crypto.save_key(KEY, str(path))
-    assert stat.S_IMODE(os.stat(path).st_mode) == 0o600
+    if os.name != "nt":
+        assert stat.S_IMODE(os.stat(path).st_mode) == 0o600
     assert crypto.load_key(str(path)) == KEY
     with pytest.raises(FileExistsError):
         crypto.save_key(KEY, str(path))

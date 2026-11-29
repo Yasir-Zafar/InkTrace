@@ -8,3 +8,9 @@
    65981-65995. https://doi.org/10.1109/ACCESS.2018.2866063
 3. Krawczyk, H., Bellare, M., & Canetti, R. (1997). *HMAC: Keyed-hashing for message authentication*
    (RFC 2104). https://doi.org/10.17487/RFC2104
+4. Nystrom, M. (2005). *Identifiers and test vectors for HMAC-SHA-224, HMAC-SHA-256, HMAC-SHA-384,
+   and HMAC-SHA-512* (RFC 4231). https://www.rfc-editor.org/info/rfc4231/
+5. The Unicode Consortium. *Unicode Standard Annex #9: Unicode Bidirectional Algorithm.*
+   https://www.unicode.org/reports/tr9/
+6. Tardos, G. (2008). Optimal probabilistic fingerprint codes. *Journal of the ACM*, 55(2), Article 10.
+   https://doi.org/10.1145/1346330.1346335
