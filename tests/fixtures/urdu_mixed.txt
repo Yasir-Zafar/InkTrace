@@ -1,0 +1,9 @@
+Team notice for the project group, written in English and Urdu.
+
+یہ دستاویز صرف ٹیم کے اراکین کے لیے ہے۔ براہ کرم اسے کسی اور کے ساتھ شیئر نہ کریں۔
+
+The next review meeting is on Monday morning in the main lab. Please bring the latest test results and your notes on the open issues so that we can agree on the final plan before the deadline.
+
+اگلی میٹنگ پیر کو صبح دس بجے ہوگی۔ سب لوگ وقت پر پہنچیں۔
+
+Anyone who cannot attend should send a short written update to the group lead by Sunday evening, including what was finished this week and what is still blocked.

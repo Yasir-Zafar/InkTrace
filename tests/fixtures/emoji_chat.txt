@@ -1,0 +1,8 @@
+[09:14] Sara: morning everyone 👋 the draft is ready for review
+[09:15] Ali: great 🎉 I will read it after the stand up meeting
+[09:17] Sara: please check the budget table on page three 📊 the totals changed
+[09:20] Hina: 👩‍💻 still fixing the build, will join in ten minutes
+[09:22] Ali: the numbers look right to me but the chart labels are wrong 😅
+[09:25] Sara: thanks, I will fix the labels and send a new version before lunch 🍕
+[09:31] Hina: build is green again ✅ sending my comments on the summary now
+[09:40] Ali: do not forward this draft outside the team until the board signs off 🔒
