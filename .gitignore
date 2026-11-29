@@ -26,6 +26,7 @@ result-*
 .env
 .env.*
 *.key
+*.hex
 *.pem
 *.db
 *.sqlite
@@ -34,6 +35,7 @@ keys/
 
 # Generated demo output
 copies/
+.demo/
 
 # Editors / OS
 .vscode/
