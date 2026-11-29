@@ -26,8 +26,9 @@ def _safe_gap_positions(text: str) -> list[int]:
         index + 1
         for index, character in enumerate(text[:-1])
         if character == " "
+        and index > 0
         and index + 1 not in forbidden
-        and 32 <= ord(text[index]) <= 126
+        and 32 <= ord(text[index - 1]) <= 126
         and 32 <= ord(text[index + 1]) <= 126
     ]
 

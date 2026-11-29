@@ -47,6 +47,16 @@ def test_embed_rejects_text_without_a_safe_gap() -> None:
         embed("singleword", 1, 1, KEY)
 
 
+def test_embed_needs_ascii_on_both_sides_of_a_gap() -> None:
+    # Only the gap between "plain" and "words" has ASCII on both sides.
+    text = "😀 متن plain words"
+
+    marked = embed(text, 1, 1, KEY, repeat_every=1)
+
+    assert marked.index("⁠") == text.index("words")
+    assert strip_zero_width(marked) == text
+
+
 def test_embed_skips_url_gaps() -> None:
     text = "Read https://example.test/a b before sharing this plain memo today"
 
